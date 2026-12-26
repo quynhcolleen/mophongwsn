@@ -1,0 +1,13 @@
+---
+import { PROTOCOLS } from '../lib/protocols';
+---
+
+<div class="protocols" role="group" aria-label="Giao thức">
+  {
+    PROTOCOLS.map(({ id, name, color, key }) => (
+      <button type="button" data-protocol={id} aria-keyshortcuts={key} aria-pressed="false" style={`--color:${color}`}>
+        {name}
+      </button>
+    ))
+  }
+</div>

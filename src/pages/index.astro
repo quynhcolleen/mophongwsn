@@ -1,0 +1,41 @@
+---
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Choices from '../components/Choices.astro';
+import History from '../components/History.astro';
+import Protocols from '../components/Protocols.astro';
+import Scale from '../components/Scale.astro';
+import Timeline from '../components/Timeline.astro';
+import '../styles/app.css';
+
+const folder = resolve('src/data');
+const bundles = readdirSync(folder)
+  .filter((file) => file === 'example.json.gz' || file.startsWith('lifetime-'))
+  .map((file) => ({ name: file.replace('.json.gz', ''), data: readFileSync(resolve(folder, file)).toString('base64') }));
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Mô phỏng định tuyến đa chặng</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="stage" role="img" aria-label="Mạng cảm biến"></canvas>
+    <header>
+      <nav id="scenes" aria-label="Cảnh"></nav>
+      <Protocols />
+    </header>
+    <Choices />
+    <Scale />
+    <History />
+    <ul class="legend" id="corner" aria-label="Chú thích mốc"></ul>
+    <Timeline />
+    {bundles.map(({ name, data }) => <script is:inline type="application/gzip" id={`data-${name}`} set:html={data} />)}
+    <script>
+      import '../app';
+    </script>
+  </body>
+</html>

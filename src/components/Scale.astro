@@ -1,0 +1,15 @@
+---
+import { chargeFill } from '../lib/draw';
+
+const STEPS = 40;
+const colors = Array.from({ length: STEPS + 1 }, (_, n) => chargeFill(n / STEPS));
+const ticks = [100, 80, 60, 40, 20, 0];
+---
+
+<figure id="scale">
+  <figcaption>Pin còn lại</figcaption>
+  <div>
+    <i style={`background:linear-gradient(to top, ${colors.join(', ')})`}></i>
+    <ol>{ticks.map((tick) => <li>{tick}%</li>)}</ol>
+  </div>
+</figure>
