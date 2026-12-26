@@ -52,7 +52,7 @@ interface Pane {
 }
 
 export class LifetimeScene implements Scene {
-  readonly title = 'Tuổi thọ mạng';
+  readonly title = 'So sánh năm giao thức';
   readonly choices: Choice[] = [
     { id: 'nodes', label: 'Số node', icon: 'nodes', key: 'n', values: ['50', '100', '200'].map((id) => ({ id, label: id })) },
     { id: 'battery', label: 'Pin', icon: 'battery', key: 'p', values: [{ id: '0.5', label: '0,5 J' }, { id: '2', label: '2 J' }] },

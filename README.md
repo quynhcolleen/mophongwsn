@@ -23,7 +23,7 @@ make build   # dựng thành một file dist/index.html, mở được khi khôn
 | `F` | Toàn màn hình |
 | `H` | Ẩn hoặc hiện các nút |
 
-Ở cảnh Tuổi thọ mạng, bấm vào một node để xem lịch sử đổi đường.
+Ở cảnh So sánh năm giao thức, bấm vào một node để xem lịch sử đổi đường.
 
 ## Dữ liệu
 
