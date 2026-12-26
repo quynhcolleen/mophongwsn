@@ -1,0 +1,23 @@
+---
+import { PROTOCOLS } from '../lib/protocols';
+---
+
+<section id="results" aria-label="Kết quả mô phỏng" inert>
+  <div class="heading">
+    <h2>Kết quả mô phỏng</h2>
+    <span></span>
+    <button class="close" type="button" aria-label="Đóng" title="Đóng" aria-keyshortcuts="Escape">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        {PROTOCOLS.map(({ id, name, color }) => <th scope="col" data-column={id} style={`color:${color}`}>{name}</th>)}
+      </tr>
+    </thead>
+    <tbody></tbody>
+    <tbody></tbody>
+  </table>
+</section>

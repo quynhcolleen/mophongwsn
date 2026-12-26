@@ -1,7 +1,8 @@
 import type { Clock } from '../lib/clock';
 import { ALERT, HAIR, INK, MUTED, between, ease, fit, tint, type Point } from '../lib/draw';
 import { number, percent } from '../lib/format';
-import { halfway, type Mark } from '../lib/marks';
+import { halfway, tail, type Mark } from '../lib/marks';
+import { outcomes, type Results } from '../lib/results';
 import { pace, type Pace } from '../lib/pace';
 import { PROTOCOLS, type ProtocolInfo } from '../lib/protocols';
 import { DATA, Flow, QUERY, REPLY, Run, type Bundle, type Choice, type Link } from '../lib/trace';
@@ -35,6 +36,11 @@ export class RouteScene implements Scene {
     this.track = this.tracks.get(this.protocol.id)!;
   }
 
+  get results(): Results {
+    const { positions, e0 } = this.bundle.network;
+    return { setting: `${positions.length - 1} node, ${number(e0, 1)} J`, outcomes: outcomes('example') };
+  }
+
   private prepare(id: string): Track {
     const { network, runs } = this.bundle;
     const run = new Run(runs[id], network);
@@ -59,6 +65,7 @@ export class RouteScene implements Scene {
     const compared = COMPARED_AT / interval - 1;
     if (compared < run.rounds * (1 - MARK_GAP)) marks.push({ kind: 'compare', position: compared, seconds: COMPARED_AT });
     marks.push(halfway(run), { kind: 'death', position: run.rounds, seconds: run.fnd });
+    marks.push({ kind: 'result', position: run.rounds + tail(run.rounds), seconds: run.rounds * interval });
     return marks.sort((a, b) => a.position - b.position);
   }
 
@@ -66,7 +73,7 @@ export class RouteScene implements Scene {
     this.protocol = protocol;
     this.track = this.tracks.get(protocol.id)!;
     const { run, paces, marks } = this.track;
-    clock.load(run.rounds, marks, (round) => paces[run.patternIndex(round)].duration);
+    clock.load(run.rounds, marks, (round) => paces[run.patternIndex(round)].duration, tail(run.rounds));
   }
 
   seconds(clock: Moment): number {

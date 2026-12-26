@@ -3,6 +3,7 @@ import type { IconName } from '../lib/icons';
 import type { Pen } from '../lib/draw';
 import type { ProtocolInfo } from '../lib/protocols';
 import type { ProtocolId } from '../lib/trace';
+import type { Results } from '../lib/results';
 import type { Turn } from '../lib/history';
 
 export interface Frame {
@@ -26,6 +27,7 @@ export interface Choice {
 
 export interface Scene {
   readonly title: string;
+  readonly results: Results;
   readonly choices?: Choice[];
   chosen?(id: string): string;
   choose?(id: string, value: string): Promise<void>;

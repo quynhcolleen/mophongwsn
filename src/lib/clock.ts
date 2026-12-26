@@ -4,6 +4,7 @@ export type Mode = 'packets' | 'rounds';
 
 export const ROUND_SECONDS = 5;
 export const SPEEDS = [30, 60, 120];
+const TAIL_SECONDS = 1.5;
 
 export class Clock {
   position = 0;
@@ -11,22 +12,28 @@ export class Clock {
   mode: Mode = 'packets';
   speed = SPEEDS[1];
   length = 0;
+  tail = 0;
   marks: Mark[] = [];
   duration: (round: number) => number = () => 1;
 
-  load(length: number, marks: Mark[], duration: (round: number) => number): void {
+  load(length: number, marks: Mark[], duration: (round: number) => number, tail = 0): void {
     this.length = length;
+    this.tail = tail;
     this.marks = marks;
     this.duration = duration;
     this.seek(this.position);
   }
 
+  get total(): number {
+    return this.length + this.tail;
+  }
+
   get finished(): boolean {
-    return this.position >= this.length;
+    return this.position >= this.total;
   }
 
   seek(position: number): void {
-    this.position = Math.min(Math.max(position, 0), this.length);
+    this.position = Math.min(Math.max(position, 0), this.total);
     if (this.finished) this.playing = false;
   }
 
@@ -37,12 +44,16 @@ export class Clock {
 
   advance(seconds: number): void {
     if (!this.playing) return;
+    if (this.tail && this.position >= this.length) {
+      this.seek(this.position + (seconds * this.tail) / TAIL_SECONDS);
+      return;
+    }
     if (this.mode === 'rounds') {
-      this.seek(this.position + (seconds * this.speed) / ROUND_SECONDS);
+      this.seek(Math.min(this.position + (seconds * this.speed) / ROUND_SECONDS, this.length));
       return;
     }
     let left = seconds;
-    while (left > 0 && !this.finished) {
+    while (left > 0 && this.position < this.length) {
       const round = Math.floor(this.position);
       const duration = this.duration(round);
       const rest = (round + 1 - this.position) * duration;

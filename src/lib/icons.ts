@@ -7,6 +7,7 @@ const DRAWINGS = {
   turn: '<path d="M3 17h4L16 7h5M18 4l3 3-3 3M3 7h4l2.6 2.9M13.4 14.1 16 17h5M18 14l3 3-3 3"/>',
   compare: '<path d="M5.5 19v-6M12 19V5M18.5 19V9.5"/>',
   death: '<circle cx="12" cy="12" r="8.5"/><path d="m8.7 8.7 6.6 6.6M15.3 8.7l-6.6 6.6"/>',
+  table: '<rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14"/>',
   arrow: '<path d="M2.5 12h18M14.5 6l6 6-6 6"/>',
   split: '<circle cx="4.5" cy="12" r="2.8"/><circle cx="19.5" cy="12" r="2.8"/><path d="M7.5 12h2M14.5 12h2M12 5v2.5M8.6 6.2l1.2 2M15.4 6.2l-1.2 2M12 19v-2.5M8.6 17.8l1.2-2M15.4 17.8l-1.2-2"/>',
 };

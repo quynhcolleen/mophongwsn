@@ -1,5 +1,6 @@
 import type { Clock } from '../lib/clock';
-import { halfway, type Mark } from '../lib/marks';
+import { halfway, tail, type Mark } from '../lib/marks';
+import { outcomes, partitions, type Results } from '../lib/results';
 import { chargeColor } from '../lib/charge';
 import { ALERT, FAINT, FONT, INK, MUTED, PAPER, Pen, RING, ease, fit, tint, type Box, type Point } from '../lib/draw';
 import { clockTime, number, percent } from '../lib/format';
@@ -87,10 +88,20 @@ export class LifetimeScene implements Scene {
     await this.open();
   }
 
-  async open(): Promise<void> {
+  get results(): Results {
     const { nodes, battery, seed } = this.picked;
+    const setting = `${nodes} node, ${battery.replace('.', ',')} J, seed ${seed}`;
+    return { setting, outcomes: outcomes(this.name), partitions: partitions(this.tracks) };
+  }
+
+  private get name(): string {
+    const { nodes, battery, seed } = this.picked;
+    return `lifetime-${battery === '2' ? 'battery2' : NODES[nodes]}-${seed}`;
+  }
+
+  async open(): Promise<void> {
     const version = ++this.version;
-    const bundle = await this.load(`lifetime-${battery === '2' ? 'battery2' : NODES[nodes]}-${seed}`);
+    const bundle = await this.load(this.name);
     if (version !== this.version) return;
     this.network = bundle.network;
     this.backdrops.clear();
@@ -117,7 +128,9 @@ export class LifetimeScene implements Scene {
     this.protocol = protocol;
     this.watch(this.watched);
     const length = Math.max(...this.tracks.map(({ run }) => run.rounds));
-    clock.load(length, this.marks(), (round) => this.active(round) + REST_SECONDS);
+    const ending = tail(length);
+    const marks = [...this.marks(), { kind: 'result' as const, position: length + ending, seconds: length * this.network.interval }];
+    clock.load(length, marks, (round) => this.active(round) + REST_SECONDS, ending);
   }
 
   get sink(): number {

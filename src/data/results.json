@@ -1,0 +1,678 @@
+{
+ "example": {
+  "shortest_hop": {
+   "fnd": 2365.032,
+   "generated": 3311,
+   "delivered": 3310,
+   "dropped": 1,
+   "delay": 0.02513595166163142,
+   "hops": 1.5709969788519638,
+   "energy": 1.5079062400000203,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 2400.016,
+   "generated": 3360,
+   "delivered": 3357,
+   "dropped": 1,
+   "delay": 0.02513196306225797,
+   "hops": 1.5707476913911231,
+   "energy": 1.525863920000018,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 2395.048,
+   "generated": 3353,
+   "delivered": 3353,
+   "dropped": 0,
+   "delay": 0.025172557113033105,
+   "hops": 1.5714285714285714,
+   "energy": 1.5311644240000182,
+   "control": 0.002399816
+  },
+  "gear_lite": {
+   "fnd": 3895.032,
+   "generated": 5453,
+   "delivered": 5451,
+   "dropped": 1,
+   "delay": 0.027351869381764815,
+   "hops": 1.6393322326178683,
+   "energy": 2.659778839999997,
+   "control": 0.016802
+  },
+  "arpees": {
+   "fnd": 3745.0816,
+   "generated": 5243,
+   "delivered": 5243,
+   "dropped": 0,
+   "delay": 0.033336944497425136,
+   "hops": 1.5817280183101279,
+   "energy": 2.7020174619999837,
+   "control": 0.28070123199999997
+  }
+ },
+ "lifetime-default-106": {
+  "shortest_hop": {
+   "fnd": 325.064,
+   "generated": 6500,
+   "delivered": 6444,
+   "dropped": 2,
+   "delay": 0.10400248292985723,
+   "hops": 2.245654872749845,
+   "energy": 4.775843479523079,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 440.112,
+   "generated": 8800,
+   "delivered": 8780,
+   "dropped": 1,
+   "delay": 0.07292209567198178,
+   "hops": 2.2484054669703872,
+   "energy": 6.460489749627954,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 380.144,
+   "generated": 7600,
+   "delivered": 7592,
+   "dropped": 0,
+   "delay": 0.0736208387776607,
+   "hops": 2.249209694415174,
+   "energy": 7.07815304303865,
+   "control": 1.4587284681817008
+  },
+  "gear_lite": {
+   "fnd": 1015.192,
+   "generated": 20300,
+   "delivered": 20247,
+   "dropped": 2,
+   "delay": 0.15183640440559096,
+   "hops": 3.7995752457154146,
+   "energy": 27.996043412376952,
+   "control": 0.19411199999999998
+  },
+  "arpees": {
+   "fnd": 1095.0008,
+   "generated": 21900,
+   "delivered": 21183,
+   "dropped": 617,
+   "delay": 0.08414060331397819,
+   "hops": 2.4343577396969267,
+   "energy": 25.73429227915152,
+   "control": 7.664488551574745
+  }
+ },
+ "lifetime-default-112": {
+  "shortest_hop": {
+   "fnd": 310.016,
+   "generated": 6200,
+   "delivered": 6118,
+   "dropped": 7,
+   "delay": 0.12017260542661,
+   "hops": 2.3360575351422033,
+   "energy": 4.750776041473316,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 490.096,
+   "generated": 9800,
+   "delivered": 9772,
+   "dropped": 1,
+   "delay": 0.07517642243143675,
+   "hops": 2.338006549324601,
+   "energy": 7.530568512684771,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 380.016,
+   "generated": 7600,
+   "delivered": 7518,
+   "dropped": 5,
+   "delay": 0.08993254801808992,
+   "hops": 2.3367916999201914,
+   "energy": 7.218489825825879,
+   "control": 1.374389385199502
+  },
+  "gear_lite": {
+   "fnd": 995.576,
+   "generated": 19900,
+   "delivered": 19890,
+   "dropped": 1,
+   "delay": 0.14884840060331825,
+   "hops": 3.789894419306184,
+   "energy": 27.288343697402123,
+   "control": 0.17827679999999999
+  },
+  "arpees": {
+   "fnd": 940.0008,
+   "generated": 18800,
+   "delivered": 18565,
+   "dropped": 135,
+   "delay": 0.08599316994344196,
+   "hops": 2.5094532722865606,
+   "energy": 21.82910022246292,
+   "control": 6.078572517077803
+  }
+ },
+ "lifetime-default-114": {
+  "shortest_hop": {
+   "fnd": 385.256,
+   "generated": 7700,
+   "delivered": 7700,
+   "dropped": 0,
+   "delay": 0.09136,
+   "hops": 2.21,
+   "energy": 5.512085904416401,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 480.032,
+   "generated": 9600,
+   "delivered": 9531,
+   "dropped": 4,
+   "delay": 0.07375511488825937,
+   "hops": 2.2075333123491765,
+   "energy": 6.83369208314604,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 425.176,
+   "generated": 8500,
+   "delivered": 8496,
+   "dropped": 0,
+   "delay": 0.07632248587570621,
+   "hops": 2.219515065913371,
+   "energy": 7.713487464058961,
+   "control": 1.5719501324537715
+  },
+  "gear_lite": {
+   "fnd": 920.368,
+   "generated": 18400,
+   "delivered": 18374,
+   "dropped": 1,
+   "delay": 0.1703736218569718,
+   "hops": 3.87319037770763,
+   "energy": 25.838778429587915,
+   "control": 0.1882944
+  },
+  "arpees": {
+   "fnd": 845.016,
+   "generated": 16900,
+   "delivered": 16643,
+   "dropped": 174,
+   "delay": 0.08579813735504416,
+   "hops": 2.3197740791924533,
+   "energy": 19.385483575293236,
+   "control": 6.479268643739564
+  }
+ },
+ "lifetime-nodes50-106": {
+  "shortest_hop": {
+   "fnd": 480.016,
+   "generated": 4800,
+   "delivered": 4760,
+   "dropped": 3,
+   "delay": 0.07315966386554622,
+   "hops": 2.476890756302521,
+   "energy": 3.976602118147612,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 700.112,
+   "generated": 7000,
+   "delivered": 6996,
+   "dropped": 0,
+   "delay": 0.059476272155517436,
+   "hops": 2.4791309319611208,
+   "energy": 5.8108703530289105,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 640.048,
+   "generated": 6400,
+   "delivered": 6376,
+   "dropped": 1,
+   "delay": 0.06289720451693852,
+   "hops": 2.476944792973651,
+   "energy": 5.506013042389898,
+   "control": 0.183192881244911
+  },
+  "gear_lite": {
+   "fnd": 1125.048256,
+   "generated": 11250,
+   "delivered": 11221,
+   "dropped": 0,
+   "delay": 0.0793616768558952,
+   "hops": 3.428838784422066,
+   "energy": 13.741755139454446,
+   "control": 0.054467999999999996
+  },
+  "arpees": {
+   "fnd": 1270.0536,
+   "generated": 12700,
+   "delivered": 12008,
+   "dropped": 661,
+   "delay": 0.07399420386409061,
+   "hops": 2.4920053297801465,
+   "energy": 12.712411781410806,
+   "control": 2.0079664483091784
+  }
+ },
+ "lifetime-nodes50-112": {
+  "shortest_hop": {
+   "fnd": 440.016,
+   "generated": 4400,
+   "delivered": 4360,
+   "dropped": 6,
+   "delay": 0.08304587155963303,
+   "hops": 2.3169724770642204,
+   "energy": 3.346765237034339,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 560.16,
+   "generated": 5600,
+   "delivered": 5599,
+   "dropped": 0,
+   "delay": 0.06333988212180747,
+   "hops": 2.3196999464190036,
+   "energy": 4.271802651872126,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 470.016,
+   "generated": 4700,
+   "delivered": 4660,
+   "dropped": 6,
+   "delay": 0.07644017167381974,
+   "hops": 2.317167381974249,
+   "energy": 3.7732009063799574,
+   "control": 0.19073839386618838
+  },
+  "gear_lite": {
+   "fnd": 890.016,
+   "generated": 8900,
+   "delivered": 8860,
+   "dropped": 3,
+   "delay": 0.08753841986455982,
+   "hops": 3.6693002257336342,
+   "energy": 11.663664302855606,
+   "control": 0.044156
+  },
+  "arpees": {
+   "fnd": 890.0352,
+   "generated": 8900,
+   "delivered": 8595,
+   "dropped": 267,
+   "delay": 0.0773448749272833,
+   "hops": 2.5828970331588135,
+   "energy": 9.264442202560586,
+   "control": 1.4557959547361434
+  }
+ },
+ "lifetime-nodes50-114": {
+  "shortest_hop": {
+   "fnd": 385.032,
+   "generated": 3850,
+   "delivered": 3815,
+   "dropped": 5,
+   "delay": 0.08614836173001311,
+   "hops": 2.3562254259501967,
+   "energy": 2.989380466951138,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 575.112,
+   "generated": 5750,
+   "delivered": 5742,
+   "dropped": 0,
+   "delay": 0.0706151166840822,
+   "hops": 2.3589341692789967,
+   "energy": 4.467222385466493,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 560.016,
+   "generated": 5600,
+   "delivered": 5559,
+   "dropped": 5,
+   "delay": 0.06395917539125742,
+   "hops": 2.3577981651376145,
+   "energy": 4.522215752349678,
+   "control": 0.18404570294187253
+  },
+  "gear_lite": {
+   "fnd": 880.144,
+   "generated": 8800,
+   "delivered": 8791,
+   "dropped": 1,
+   "delay": 0.08250430667728359,
+   "hops": 3.5862814241838246,
+   "energy": 11.256828593405206,
+   "control": 0.042588
+  },
+  "arpees": {
+   "fnd": 760.148,
+   "generated": 7600,
+   "delivered": 7593,
+   "dropped": 0,
+   "delay": 0.08283397866455947,
+   "hops": 2.530752008428816,
+   "energy": 7.742165740744134,
+   "control": 1.2848801815463322
+  }
+ },
+ "lifetime-nodes200-106": {
+  "shortest_hop": {
+   "fnd": 210.368,
+   "generated": 8400,
+   "delivered": 8391,
+   "dropped": 0,
+   "delay": 0.14498963174830176,
+   "hops": 2.204147300679299,
+   "energy": 6.027037749251146,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 370.064,
+   "generated": 14800,
+   "delivered": 14703,
+   "dropped": 0,
+   "delay": 0.08311229000884174,
+   "hops": 2.2019315785894036,
+   "energy": 10.548673300399603,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 310.032,
+   "generated": 12400,
+   "delivered": 12255,
+   "dropped": 5,
+   "delay": 0.09380184675642594,
+   "hops": 2.201468788249694,
+   "energy": 20.412384755951848,
+   "control": 11.516033267172366
+  },
+  "gear_lite": {
+   "fnd": 720.656,
+   "generated": 28800,
+   "delivered": 28733,
+   "dropped": 1,
+   "delay": 0.28818891950022624,
+   "hops": 3.6690912887620506,
+   "energy": 38.5351593242888,
+   "control": 0.537152
+  },
+  "arpees": {
+   "fnd": 900.016,
+   "generated": 36000,
+   "delivered": 35188,
+   "dropped": 644,
+   "delay": 0.09608011822212117,
+   "hops": 2.356314652722519,
+   "energy": 54.92420831417232,
+   "control": 26.629649479800825
+  }
+ },
+ "lifetime-nodes200-112": {
+  "shortest_hop": {
+   "fnd": 210.048,
+   "generated": 8400,
+   "delivered": 8265,
+   "dropped": 4,
+   "delay": 0.1241069570477919,
+   "hops": 2.184271022383545,
+   "energy": 5.9173573960305275,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 395.016,
+   "generated": 15800,
+   "delivered": 15636,
+   "dropped": 7,
+   "delay": 0.0772985418265541,
+   "hops": 2.187260168841136,
+   "energy": 11.104133026278918,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 290.032,
+   "generated": 11600,
+   "delivered": 11457,
+   "dropped": 1,
+   "delay": 0.09351731168717814,
+   "hops": 2.185912542550406,
+   "energy": 19.740882703474497,
+   "control": 11.50829071939621
+  },
+  "gear_lite": {
+   "fnd": 915.752,
+   "generated": 36600,
+   "delivered": 36555,
+   "dropped": 1,
+   "delay": 0.26858923331965534,
+   "hops": 3.561947749965805,
+   "energy": 47.242526698136096,
+   "control": 0.6901632
+  },
+  "arpees": {
+   "fnd": 990.016,
+   "generated": 39600,
+   "delivered": 39015,
+   "dropped": 421,
+   "delay": 0.08845354863514034,
+   "hops": 2.2815327438164807,
+   "energy": 57.358393978212035,
+   "control": 27.542646673381615
+  }
+ },
+ "lifetime-nodes200-114": {
+  "shortest_hop": {
+   "fnd": 225.064,
+   "generated": 9000,
+   "delivered": 8877,
+   "dropped": 2,
+   "delay": 0.13127317787540835,
+   "hops": 2.114453080995832,
+   "energy": 6.090403854004539,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 390.016,
+   "generated": 15600,
+   "delivered": 15443,
+   "dropped": 8,
+   "delay": 0.07264184420125623,
+   "hops": 2.1168814349543483,
+   "energy": 10.499831092521397,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 200.144,
+   "generated": 8000,
+   "delivered": 7964,
+   "dropped": 0,
+   "delay": 0.09440290909090909,
+   "hops": 2.1166499246609742,
+   "energy": 17.92657065835192,
+   "control": 12.464216279710763
+  },
+  "gear_lite": {
+   "fnd": 945.304,
+   "generated": 37800,
+   "delivered": 37712,
+   "dropped": 2,
+   "delay": 0.19119174543911752,
+   "hops": 3.045794442087399,
+   "energy": 40.802004128285624,
+   "control": 0.7682975999999999
+  },
+  "arpees": {
+   "fnd": 1055.016,
+   "generated": 42200,
+   "delivered": 42027,
+   "dropped": 16,
+   "delay": 0.07784884954909939,
+   "hops": 2.1970637923239824,
+   "energy": 59.46907012215388,
+   "control": 29.40290568777298
+  }
+ },
+ "lifetime-battery2-106": {
+  "shortest_hop": {
+   "fnd": 1290.064,
+   "generated": 25800,
+   "delivered": 25744,
+   "dropped": 2,
+   "delay": 0.10436047234307023,
+   "hops": 2.2489123679303917,
+   "energy": 19.012170115737966,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 1755.08,
+   "generated": 35100,
+   "delivered": 35068,
+   "dropped": 1,
+   "delay": 0.0730598836546139,
+   "hops": 2.249401163453861,
+   "energy": 25.77982799228769,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 1540.112,
+   "generated": 30800,
+   "delivered": 30784,
+   "dropped": 0,
+   "delay": 0.07298601247401247,
+   "hops": 2.249610187110187,
+   "energy": 24.23568081914643,
+   "control": 1.4587284681817008
+  },
+  "gear_lite": {
+   "fnd": 4295.352,
+   "generated": 85900,
+   "delivered": 85900,
+   "dropped": 0,
+   "delay": 0.14504574658905706,
+   "hops": 4.09174621653085,
+   "energy": 128.43439169839948,
+   "control": 0.8298287999999999
+  },
+  "arpees": {
+   "fnd": 4385.016,
+   "generated": 87700,
+   "delivered": 84934,
+   "dropped": 2684,
+   "delay": 0.08274052793934114,
+   "hops": 2.436550733510726,
+   "energy": 103.53545415075368,
+   "control": 30.78246118290921
+  }
+ },
+ "lifetime-battery2-112": {
+  "shortest_hop": {
+   "fnd": 1225.144,
+   "generated": 24500,
+   "delivered": 24465,
+   "dropped": 0,
+   "delay": 0.12033844267320662,
+   "hops": 2.3389331698344575,
+   "energy": 18.92364971790278,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 1955.08,
+   "generated": 39100,
+   "delivered": 39062,
+   "dropped": 1,
+   "delay": 0.07530879115252676,
+   "hops": 2.339332343453996,
+   "energy": 30.060708830217376,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 1540.016,
+   "generated": 30800,
+   "delivered": 30718,
+   "dropped": 5,
+   "delay": 0.0893188650302754,
+   "hops": 2.3392147926297286,
+   "energy": 25.18201903456978,
+   "control": 1.374389385199502
+  },
+  "gear_lite": {
+   "fnd": 4380.016,
+   "generated": 87600,
+   "delivered": 87518,
+   "dropped": 2,
+   "delay": 0.13225486871272196,
+   "hops": 4.1379944697090885,
+   "energy": 132.23542723966867,
+   "control": 0.79996
+  },
+  "arpees": {
+   "fnd": 3865.1184,
+   "generated": 77300,
+   "delivered": 76298,
+   "dropped": 983,
+   "delay": 0.0848255524391203,
+   "hops": 2.518820938949907,
+   "energy": 90.44601769361687,
+   "control": 25.08065681368727
+  }
+ },
+ "lifetime-battery2-114": {
+  "shortest_hop": {
+   "fnd": 1540.208,
+   "generated": 30800,
+   "delivered": 30797,
+   "dropped": 0,
+   "delay": 0.09134552066759749,
+   "hops": 2.209890573757184,
+   "energy": 22.04834361766576,
+   "control": 0.0
+  },
+  "mte": {
+   "fnd": 1910.08,
+   "generated": 38200,
+   "delivered": 38166,
+   "dropped": 0,
+   "delay": 0.07386846931824137,
+   "hops": 2.2094796415657916,
+   "energy": 27.27182567959139,
+   "control": 0.0
+  },
+  "aodv": {
+   "fnd": 1740.016,
+   "generated": 34800,
+   "delivered": 34717,
+   "dropped": 7,
+   "delay": 0.07570204337932425,
+   "hops": 2.219402598150762,
+   "energy": 26.68549771523663,
+   "control": 1.5719501324537715
+  },
+  "gear_lite": {
+   "fnd": 3940.016,
+   "generated": 78800,
+   "delivered": 78717,
+   "dropped": 6,
+   "delay": 0.16239937924463585,
+   "hops": 4.30013847072424,
+   "energy": 123.96574281133084,
+   "control": 0.8211727999999999
+  },
+  "arpees": {
+   "fnd": 3360.016,
+   "generated": 67200,
+   "delivered": 66429,
+   "dropped": 688,
+   "delay": 0.08539194628851857,
+   "hops": 2.3212000782790647,
+   "energy": 77.3264392499322,
+   "control": 25.773647366632265
+  }
+ }
+}

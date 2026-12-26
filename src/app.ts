@@ -5,6 +5,7 @@ import { changes, notes, stops, turnAt } from './lib/history';
 import { icon } from './lib/icons';
 import { MARKS, spread } from './lib/marks';
 import { Dissolve, Glide } from './lib/motion';
+import { lifespan, untilFirstDeath, type Row } from './lib/results';
 import { PROTOCOLS, type ProtocolInfo } from './lib/protocols';
 import { unpack, type ProtocolId } from './lib/trace';
 import { LifetimeScene } from './scenes/lifetime';
@@ -31,6 +32,7 @@ const corner = find<HTMLElement>('#corner');
 const scale = find<HTMLElement>('#scale');
 const record = find<HTMLElement>('#history');
 const log = find<HTMLElement>('#log');
+const table = find<HTMLElement>('#results');
 const options = find<HTMLElement>('#options');
 
 interface Stage {
@@ -53,6 +55,8 @@ let last = 0;
 let request = 0;
 let shownSeconds = -1;
 let shownTurn = -1;
+let dismissed = false;
+let tabled = false;
 
 function wake(): void {
   if (!request) {
@@ -93,22 +97,25 @@ function tick(now: number): void {
 }
 
 function barShare(): number {
-  const { position, length } = stage.clock;
-  return length ? bar.toward(position / length) : 0;
+  const { position, total } = stage.clock;
+  return total ? bar.toward(position / total) : 0;
 }
 
 function paint(): void {
   const { clock, scene, overview } = stage;
   const moment = {
-    position: travel.toward(clock.position), length: clock.length, playing: clock.playing || travel.active,
+    position: Math.min(travel.toward(clock.position), clock.length),
+    length: clock.length,
+    playing: clock.playing || travel.active,
   };
   ctx.fillStyle = '#F8F8F8';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   scene.draw({ pen: new Pen(ctx, area.unit), overview, ...area }, moment);
   dissolve.draw(ctx);
   followHistory();
+  followResults();
   const share = barShare();
-  seek.value = String(share * clock.length);
+  seek.value = String(share * clock.total);
   seek.style.setProperty('--done', String(share));
   const seconds = scene.seconds(moment);
   if (seconds !== shownSeconds) {
@@ -150,7 +157,9 @@ const jump = (direction: 1 | -1) => leap(() => stage.clock.jump(direction));
 
 function step(direction: 1 | -1): void {
   const { clock } = stage;
-  leap(() => clock.seek(direction > 0 ? Math.floor(clock.position) + 1 : Math.ceil(clock.position) - 1));
+  const { position, length, total } = clock;
+  if (direction > 0) leap(() => clock.seek(position >= length ? total : Math.floor(position) + 1));
+  else leap(() => clock.seek(position > length ? length : Math.ceil(position) - 1));
 }
 
 function watched(): number | null {
@@ -219,6 +228,55 @@ function followHistory(): void {
   log.scrollTop = row.offsetTop - (log.clientHeight - row.offsetHeight) / 2;
 }
 
+function fill(body: HTMLTableSectionElement, rows: Row[], heading?: string): void {
+  body.replaceChildren(...rows.map(({ label, cells }) => {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = label;
+    row.append(name, ...cells.map((value, n) => {
+      const cell = document.createElement('td');
+      cell.dataset.column = PROTOCOLS[n].id;
+      cell.textContent = value;
+      return cell;
+    }));
+    return row;
+  }));
+  if (!heading) return;
+  const row = body.insertRow(0);
+  const name = document.createElement('th');
+  name.scope = 'rowgroup';
+  name.colSpan = PROTOCOLS.length + 1;
+  name.textContent = heading;
+  row.append(name);
+}
+
+function showResults(): void {
+  const { results } = stage.scene;
+  const [first, second] = table.querySelectorAll('tbody');
+  table.querySelector('.heading span')!.textContent = results.setting;
+  fill(first, lifespan(results));
+  fill(second, untilFirstDeath(results), 'Tính từ đầu tới FND');
+  for (const cell of table.querySelectorAll<HTMLElement>('[data-column]')) {
+    cell.classList.toggle('current', cell.dataset.column === protocol.id);
+  }
+}
+
+function followResults(): void {
+  const { finished } = stage.clock;
+  if (!finished) dismissed = false;
+  const open = finished && !dismissed;
+  if (open === tabled) return;
+  tabled = open;
+  document.body.classList.toggle('tabled', open);
+  table.inert = !open;
+}
+
+function dismiss(): void {
+  dismissed = true;
+  wake();
+}
+
 function choose(next: ProtocolInfo): void {
   if (next === protocol) return;
   protocol = next;
@@ -248,8 +306,8 @@ function arrange(): void {
   const { clock } = stage;
   const buttons = [...marks.querySelectorAll('button')];
   const width = marks.clientWidth;
-  const shares = clock.marks.map(({ position }) => position / clock.length);
-  spread(shares, (buttons[0]?.offsetWidth ?? 0) / width).forEach((share, n) => {
+  const shares = clock.marks.map(({ position }) => position / clock.total);
+  spread(shares, (buttons[0]?.offsetWidth ?? 0) / width, 1).forEach((share, n) => {
     buttons[n].style.setProperty('--at', String(share));
     buttons[n].style.setProperty('--tick', `${(shares[n] - share) * width}px`);
   });
@@ -260,16 +318,19 @@ function refresh(): void {
   if (clock.mode === 'packets') clock.position = Math.floor(clock.position);
   scene.select(protocol, clock);
   shownSeconds = -1;
-  seek.max = String(clock.length);
+  seek.max = String(clock.total);
   marks.replaceChildren(...clock.marks.map((mark) => {
     const { label, icon: drawing, alert } = MARKS[mark.kind];
     const button = document.createElement('button');
     button.type = 'button';
     button.append(icon(drawing));
-    button.title = `${label}, ${clockTime(mark.seconds)}`;
+    button.title = mark.kind === 'result' ? label : `${label}, ${clockTime(mark.seconds)}`;
     button.classList.toggle('alert', Boolean(alert));
-    button.setAttribute('aria-label', `${label}, ${spokenTime(mark.seconds)}`);
-    button.addEventListener('click', () => leap(() => clock.seek(mark.position)));
+    button.setAttribute('aria-label', mark.kind === 'result' ? label : `${label}, ${spokenTime(mark.seconds)}`);
+    button.addEventListener('click', () => {
+      dismissed = false;
+      leap(() => clock.seek(mark.position));
+    });
     return button;
   }));
   arrange();
@@ -281,6 +342,7 @@ function refresh(): void {
     return item;
   }));
   showHistory();
+  showResults();
   showPlaying();
   wake();
 }
@@ -310,12 +372,13 @@ function showChoices(): void {
 async function pick(id: string, value: string): Promise<void> {
   const { scene, clock } = stage;
   if (!scene.choose || scene.chosen!(id) === value) return;
+  const start = tabled ? Infinity : 0;
   const loading = scene.choose(id, value);
   showChoices();
   await loading;
   const reset = () => {
     clock.playing = false;
-    clock.position = 0;
+    clock.position = start;
   };
   if (stage.scene !== scene) {
     reset();
@@ -396,7 +459,7 @@ const shortcuts: Record<string, () => void> = {
   arrowup: () => hasten(1),
   arrowdown: () => hasten(-1),
   f: toggleFullscreen,
-  escape: () => watch(null),
+  escape: () => (tabled ? dismiss() : watch(null)),
   h: () => document.body.classList.toggle('bare'),
 };
 for (const item of PROTOCOLS) shortcuts[item.key] = () => choose(item);
@@ -418,7 +481,8 @@ function listen(): void {
   addEventListener('click', (event) => {
     if (event.detail > 0 && document.activeElement instanceof HTMLElement) document.activeElement.blur();
   });
-  find('#close').addEventListener('click', () => watch(null));
+  record.querySelector('.close')!.addEventListener('click', () => watch(null));
+  table.querySelector('.close')!.addEventListener('click', dismiss);
   play.addEventListener('click', toggle);
   seek.addEventListener('input', () => {
     const { clock } = stage;

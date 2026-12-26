@@ -1,7 +1,7 @@
 import type { IconName } from './icons';
 import type { Run } from './trace';
 
-export type MarkKind = 'start' | 'half' | 'turn' | 'compare' | 'death' | 'split';
+export type MarkKind = 'start' | 'half' | 'turn' | 'compare' | 'death' | 'split' | 'result';
 
 export interface Mark {
   kind: MarkKind;
@@ -16,11 +16,20 @@ export const MARKS: Record<MarkKind, { label: string; icon: IconName; alert?: bo
   compare: { label: 'Mốc so sánh', icon: 'compare' },
   death: { label: 'FND', icon: 'death', alert: true },
   split: { label: 'Mạng bị chia cắt', icon: 'split', alert: true },
+  result: { label: 'Kết quả', icon: 'table' },
 };
 
-export function spread(shares: number[], gap: number): number[] {
+const TAIL = 0.045;
+
+export function tail(length: number): number {
+  return Math.ceil(length * TAIL);
+}
+
+export function spread(shares: number[], gap: number, limit = Infinity): number[] {
   let last = -Infinity;
-  return shares.map((share) => (last = Math.max(share, last + gap)));
+  const pushed = shares.map((share) => (last = Math.max(share, last + gap)));
+  let next = limit + gap;
+  return pushed.reverse().map((share) => (next = Math.min(share, next - gap))).reverse();
 }
 
 export function halfway(run: Run): Mark {

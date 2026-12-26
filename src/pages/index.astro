@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import Choices from '../components/Choices.astro';
 import History from '../components/History.astro';
 import Protocols from '../components/Protocols.astro';
+import Results from '../components/Results.astro';
 import Scale from '../components/Scale.astro';
 import Timeline from '../components/Timeline.astro';
 import '../styles/app.css';
@@ -31,6 +32,7 @@ const bundles = readdirSync(folder)
     <Choices />
     <Scale />
     <History />
+    <Results />
     <ul class="legend" id="corner" aria-label="Chú thích mốc"></ul>
     <Timeline />
     {bundles.map(({ name, data }) => <script is:inline type="application/gzip" id={`data-${name}`} set:html={data} />)}

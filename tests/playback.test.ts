@@ -8,6 +8,7 @@ import { changes, history, notes, stops, turnAt } from '../src/lib/history';
 import { Glide } from '../src/lib/motion';
 import { pace } from '../src/lib/pace';
 import { PROTOCOLS } from '../src/lib/protocols';
+import { lifespan, untilFirstDeath } from '../src/lib/results';
 import { halfway, spread } from '../src/lib/marks';
 import { LifetimeScene } from '../src/scenes/lifetime';
 import { RouteScene } from '../src/scenes/route';
@@ -22,7 +23,7 @@ const names = (path: number[]) => path.map((id) => bundle.network.names![id]).jo
 const TRACK = 834;
 const ICON = 28;
 const spacing = (clock: Clock) => Math.min(...clock.marks.slice(1).map(
-  (mark, n) => ((mark.position - clock.marks[n].position) / clock.length) * TRACK,
+  (mark, n) => ((mark.position - clock.marks[n].position) / clock.total) * TRACK,
 ));
 
 beforeAll(async () => {
@@ -143,7 +144,7 @@ test.each([['50', '0.5'], ['100', '0.5'], ['200', '0.5'], ['100', '2']])(
         const { fnd, partition } = opened!.runs[protocol.id];
         const at = Object.fromEntries(clock.marks.map((mark) => [mark.kind, mark.seconds]));
         expect(at).toMatchObject({ start: 5, death: fnd, split: partition });
-        expect(clock.marks.map((mark) => mark.kind)).toEqual(['start', 'half', 'death', 'split']);
+        expect(clock.marks.map((mark) => mark.kind)).toEqual(['start', 'half', 'death', 'split', 'result']);
         for (const mark of clock.marks) {
           clock.seek(mark.position);
           expect(scene.seconds(clock)).toBe(Math.floor(mark.seconds / 5) * 5);
@@ -238,8 +239,9 @@ test('the milestones of the packet route sit where the run changes', () => {
     return clock.marks.map(({ kind, seconds }) => `${kind} ${Math.floor(seconds)}`).filter((mark) => !mark.startsWith('half'));
   });
   expect(found).toEqual([
-    ['start 5', 'death 2365'], ['start 5', 'death 2400'], ['start 5', 'death 2395'],
-    ['start 5', 'turn 155', 'compare 2365', 'death 3895'], ['start 5', 'turn 1090', 'compare 2365', 'death 3745'],
+    ['start 5', 'death 2365', 'result 2365'], ['start 5', 'death 2400', 'result 2400'], ['start 5', 'death 2395', 'result 2395'],
+    ['start 5', 'turn 155', 'compare 2365', 'death 3895', 'result 3895'],
+    ['start 5', 'turn 1090', 'compare 2365', 'death 3745', 'result 3745'],
   ]);
 });
 
@@ -258,6 +260,7 @@ test('the half-battery milestone is the first round with a node at half charge',
 test('milestones at the same moment are drawn side by side', () => {
   expect(spread([0, 0.4, 0.4, 0.9], 0.05)).toEqual([0, 0.4, 0.45, 0.9]);
   expect(spread([], 0.05)).toEqual([]);
+  expect(spread([0, 0.5, 0.5, 1, 1], 0.25, 1)).toEqual([0, 0.25, 0.5, 0.75, 1]);
 });
 
 test('the history of S follows its packets round by round', () => {
@@ -331,4 +334,39 @@ test('watching a node follows the chosen protocol and stops when the network cha
   expect(changes(scene.turns)).toBeGreaterThan(before);
   await scene.choose('seed', '112');
   expect([scene.watched, scene.turns]).toEqual([null, []]);
+});
+
+test('every speed rests on the last moment before the results', () => {
+  for (const mode of ['packets', 'rounds'] as const) {
+    const clock = new Clock();
+    clock.load(10, [], () => 0.1, 2);
+    Object.assign(clock, { mode, speed: 120 });
+    clock.toggle();
+    let rest = 0;
+    for (let i = 0; i < 600 && !clock.finished; i++) {
+      clock.advance(0.01);
+      if (clock.position >= clock.length) rest += 0.01;
+    }
+    expect([clock.finished, clock.playing, clock.position]).toEqual([true, false, 12]);
+    expect(rest).toBeCloseTo(1.5, 1);
+  }
+});
+
+test('the results table lists the five protocols of the chosen network', async () => {
+  const scene = new LifetimeScene(read);
+  await scene.open();
+  const { results } = scene;
+  expect(results.setting).toBe('100 node, 0,5 J, seed 106');
+  expect(lifespan(results)[0]).toEqual({ label: 'FND', cells: ["5'25''", "7'20''", "6'20''", "16'55''", "18'15''"] });
+  expect(lifespan(results)[1].cells[0]).toBe("20'35''");
+  const rows = Object.fromEntries(untilFirstDeath(results).map(({ label, cells }) => [label, cells]));
+  expect(rows.PDR).toEqual(['99,14%', '99,77%', '99,89%', '99,74%', '96,73%']);
+  expect(rows['Gói tin tới sink'][4]).toBe('21183 / 21900');
+  expect(rows['Độ trễ'][3]).toBe('151,8 ms');
+  expect(rows['Năng lượng điều khiển'].slice(1, 3)).toEqual(['0 J', '1,459 J']);
+  expect(rows['Năng lượng mỗi gói tin'][0]).toBe('0,741 mJ');
+  await scene.choose('battery', '2');
+  expect(scene.results.setting).toBe('100 node, 2 J, seed 106');
+  expect(scene.results.outcomes).not.toEqual(results.outcomes);
+  expect(lifespan(new RouteScene(bundle).results)).toHaveLength(1);
 });
